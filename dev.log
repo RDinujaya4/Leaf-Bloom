@@ -1,0 +1,16 @@
+npm notice run plant_shop@0.1.0 dev
+npm notice run next dev
+▲ Next.js 16.2.10 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.8:3000
+✓ Ready in 579ms
+
+○ Compiling / ...
+ GET / 200 in 1840ms (next.js: 1457ms, application-code: 383ms)
+ GET / 200 in 94ms (next.js: 4ms, application-code: 90ms)
+ GET /shop 200 in 469ms (next.js: 368ms, application-code: 100ms)
+ GET /blog 200 in 443ms (next.js: 347ms, application-code: 96ms)
+ GET /about 200 in 386ms (next.js: 319ms, application-code: 66ms)
+ GET /contact 200 in 387ms (next.js: 333ms, application-code: 54ms)
+ GET /product/monstera-deliciosa 200 in 974ms (next.js: 896ms, generate-params: 530ms, application-code: 78ms)
+[?25h

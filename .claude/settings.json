@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Sleep -Seconds 3; try { $r = Invoke-WebRequest -Uri \"http://localhost:3000/\" -UseBasicParsing -TimeoutSec 25; \"STATUS $\\($r.StatusCode\\) LEN $\\($r.Content.Length\\)\" } catch { \"ERROR: $\\($_.Exception.Message\\)\" }; Write-Output \"----LOG----\"; Get-Content C:\\\\plant_shop\\\\dev.log -Tail 60)",
+      "PowerShell(cd C:\\\\plant_shop; $routes = @\\(\"/\",\"/shop\",\"/product/monstera-deliciosa\",\"/cart\",\"/wishlist\",\"/checkout\",\"/blog\",\"/blog/watering-101\",\"/about\",\"/contact\"\\); foreach \\($r in $routes\\) { try { $resp = Invoke-WebRequest -Uri \"http://localhost:3000$r\" -UseBasicParsing -TimeoutSec 20; Write-Output \"$r => $\\($resp.StatusCode\\)\" } catch { Write-Output \"$r => ERROR $\\($_.Exception.Message\\)\" } })",
+      "Skill(run)",
+      "Skill(run:*)",
+      "PowerShell(Get-Command chromium-cli -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Command chromium-cli.cmd -ErrorAction SilentlyContinue)",
+      "PowerShell(cd C:\\\\plant_shop; npx playwright install chromium --with-deps 2>&1 | Out-String -Width 200; echo \"EXIT: $LASTEXITCODE\")",
+      "PowerShell($env:USERPROFILE + \"\\\\AppData\\\\Local\\\\ms-playwright\"; Get-ChildItem \"$env:USERPROFILE\\\\AppData\\\\Local\\\\ms-playwright\" -ErrorAction SilentlyContinue | Select-Object Name)",
+      "PowerShell(cd C:\\\\plant_shop; Get-Process -Name node -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1; Start-Process -FilePath \"cmd.exe\" -ArgumentList \"/c npm run dev > dev.log 2>&1\" -WindowStyle Hidden; Start-Sleep -Seconds 3; for \\($i=0; $i -lt 20; $i++\\) { try { $r = Invoke-WebRequest -Uri \"http://localhost:3000/\" -UseBasicParsing -TimeoutSec 3; if \\($r.StatusCode -eq 200\\) { \"READY\"; break } } catch { Start-Sleep -Seconds 1 } })"
+    ]
+  }
+}

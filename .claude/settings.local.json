@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm install lucide-react 2>&1)",
+      "PowerShell(Start-Sleep -Seconds 2; try { $r = Invoke-WebRequest -Uri \"http://localhost:3000/\" -UseBasicParsing -TimeoutSec 20; \"STATUS $\\($r.StatusCode\\)\"; $r.Content.Length } catch { \"ERROR: $\\($_.Exception.Message\\)\" }; Get-Content C:\\\\plant_shop\\\\dev.log -Tail 60)"
+    ]
+  }
+}
